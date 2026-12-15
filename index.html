@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#A8562E">
+
+<!-- Vista previa al compartir por WhatsApp y redes -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Isabeth &amp; Jesús · Nuestra Boda (23 de enero de 2027)">
+<meta property="og:description" content="Con mucha alegría queremos compartir contigo este día tan especial. Abre tu invitación personalizada.">
+<meta property="og:image" content="https://darling-hotteok-a6424a.netlify.app/img/foto-novios-1.jpeg">
+<meta property="og:url" content="https://darling-hotteok-a6424a.netlify.app/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Isabeth &amp; Jesús · Nuestra Boda (23 de enero de 2027)">
+<meta name="twitter:description" content="Con mucha alegría queremos compartir contigo este día tan especial. Abre tu invitación personalizada.">
+<meta name="twitter:image" content="https://darling-hotteok-a6424a.netlify.app/img/foto-novios-1.jpeg">
+
+<title>Isabeth & Jesús · 23 de enero de 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terr:#A8562E;
+  --terr-soft:#B35E35;
+  --terr-deep:#8E4422;
+  --terr-dark:#6E3216;
+  --paper:#FBF6EB;
+  --cream-soft:rgba(251,246,235,.82);
+  --lagoon:#3E6F66;
+  --ink:#FFFDF9;
+  --muted:rgba(255,253,249,.78);
+  --line:rgba(255,253,249,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#7c3e20;
+  color:var(--ink);
+  font-family:'Montserrat',sans-serif;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+}
+.page{
+  width:min(600px,100%);
+  margin:auto;
+  background:var(--terr);
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.22);
+}
+section{padding:78px 28px}
+h1,h2,h3,p{margin:0}
+.eyebrow{
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:center;
+  font-weight:500;
+}
+.title{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:32px;
+  line-height:1.18;
+  font-weight:400;
+  text-align:center;
+  margin-top:12px;
+  letter-spacing:.02em;
+  color:var(--paper);
+}
+.body{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:19px;
+  line-height:1.7;
+  text-align:center;
+  color:var(--cream-soft);
+}
+.divider{
+  width:48px;
+  height:1px;
+  background:var(--paper);
+  opacity:.35;
+  margin:24px auto;
+}
+
+/* HERO / PORTADA EQUILIBRADA */
+#hero{
+  min-height:100svh;
+  background:linear-gradient(145deg,#b8663e 0%,var(--terr) 55%,#8f4523 100%);
+  color:white;
+  padding:36px 20px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+}
+
+/* Encabezado: Nuestra Boda + Nombres de los novios arriba */
+.hero-header{
+  text-align:center;
+  margin-top:4px;
+}
+.hero-top{
+  font-family:'Montserrat',sans-serif;
+  font-size:9.5px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  opacity:.85;
+}
+.hero-names{
+  font-family:'Pinyon Script',cursive;
+  font-size:clamp(42px,9.5vw,54px);
+  line-height:1.05;
+  margin-top:6px;
+  text-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.hero-date{
+  font-family:'Montserrat',sans-serif;
+  margin-top:4px;
+  font-size:10px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  opacity:.88;
+}
+
+/* Sobre en el centro con escala refinada */
+.envelope-wrap{
+  position:relative;
+  width:min(295px,80vw);
+  height:250px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  margin:14px 0 16px;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.envelope-wrap:active{cursor:grabbing}
+.envelope-back{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  aspect-ratio:1.52/1;
+  background:#dfc5ae;
+  border-radius:4px;
+  box-shadow:0 14px 28px rgba(35,14,6,.28);
+  z-index:1;
+  transition:transform .6s ease,opacity .5s ease;
+}
+.envelope-back::before{
+  content:"";
+  position:absolute;
+  top:-38%;
+  left:0;
+  width:100%;
+  height:40%;
+  background:#edd6c1;
+  clip-path:polygon(0 100%, 50% 0, 100% 100%);
+  z-index:1;
+}
+.photo-card{
+  position:absolute;
+  bottom:28px;
+  width:min(176px,53vw);
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border:6px solid #fff;
+  box-shadow:0 8px 20px rgba(30,10,5,.25);
+  transform:rotate(-2deg);
+  z-index:2;
+  display:block;
+  transition:transform .65s cubic-bezier(0.2,0.8,0.2,1), box-shadow .65s ease;
+}
+.envelope-front{
+  position:relative;
+  width:100%;
+  aspect-ratio:1.52/1;
+  z-index:3;
+  pointer-events:none;
+  transition:transform .6s ease,opacity .5s ease;
+}
+.envelope-front::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#ead6c2;
+  clip-path:polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+  z-index:3;
+}
+.envelope-front::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:58%;
+  background:#f6ece0;
+  clip-path:polygon(0 100%, 50% 14%, 100% 100%);
+  box-shadow:0 -3px 8px rgba(0,0,0,.04);
+  z-index:4;
+}
+
+/* Sello botánico real con flores con tamaño mejorado */
+.seal{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -46%);
+  width:105px;
+  height:105px;
+  object-fit:contain;
+  filter:drop-shadow(0 6px 14px rgba(35,18,6,.32));
+  transition:transform .25s cubic-bezier(0.2,0.8,0.2,1), filter .25s ease;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.envelope-wrap:hover .seal{
+  transform:translate(-50%, -46%) scale(1.06) rotate(1deg);
+  filter:drop-shadow(0 8px 18px rgba(35,18,6,.42));
+}
+
+/* Tarjeta elegante de invitación abajo */
+.hero-guest-card{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:12px;
+  padding:12px 20px;
+  width:min(310px,88vw);
+  text-align:center;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.guest-eyebrow{
+  font-family:'Montserrat',sans-serif;
+  font-size:8.5px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  opacity:.82;
+  margin-bottom:4px;
+}
+.hero-guest-card .guest-name{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:22px;
+  font-style:italic;
+  letter-spacing:.02em;
+  line-height:1.2;
+}
+.hero-guest-card .reserved{
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
+  letter-spacing:.04em;
+  margin-top:4px;
+  opacity:.92;
+}
+.hero-guest-card .reserved strong{
+  color:#fff;
+  font-weight:600;
+}
+
+/* Indicador sutil de apertura */
+.open-hint{
+  font-family:'Montserrat',sans-serif;
+  margin-top:10px;
+  font-size:9.5px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  opacity:.84;
+  text-align:center;
+}
+.open-hint span{
+  display:block;
+  font-size:13px;
+  margin-top:2px;
+}
+
+/* ESTADOS AL ABRIR: SALE LA FOTO Y BAJA EL SOBRE */
+.hero.opened .envelope-front,
+.hero.opened .envelope-back{
+  transform:translateY(110px) scale(.94);
+  opacity:0;
+  pointer-events:none;
+}
+.hero.opened .photo-card{
+  transform:translateY(-52px) rotate(0deg) scale(1.06);
+  z-index:6;
+  box-shadow:0 20px 36px rgba(0,0,0,.38);
+}
+.hero.opened .open-hint{
+  opacity:0;
+  transition:opacity .25s;
+}
+
+/* SECCIONES INTERIORES EN TERRACOTA */
+#bienvenida{background:var(--terr)}
+#foto{padding:0 28px 72px;background:var(--terr)}
+.editorial{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;box-shadow:0 12px 26px rgba(35,14,6,.28)}
+.caption{
+  text-align:center;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:21px;
+  margin-top:16px;
+  color:var(--paper);
+}
+#cancion{background:var(--terr-deep);padding-top:56px;padding-bottom:72px}
+.music-card{
+  max-width:390px;
+  margin:26px auto 0;
+  text-align:center;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:24px 18px;
+}
+.music-note{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:var(--paper);line-height:1}
+.music-title{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:25px;margin-top:8px;color:var(--paper)}
+.music-sub{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.music-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top:18px;
+}
+.music-btn{
+  border:1px solid var(--paper);
+  background:rgba(255,253,249,.08);
+  color:var(--paper);
+  padding:8px 18px;
+  border-radius:999px;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .25s ease;
+}
+.music-btn:hover,.music-btn.playing{
+  background:var(--paper);
+  color:var(--terr-dark);
+}
+.music-progress-wrap{
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.music-seek{
+  flex:1;
+  accent-color:var(--paper);
+  cursor:pointer;
+  height:4px;
+}
+.music-status{
+  margin-top:10px;
+  font-size:11px;
+  color:var(--muted);
+  min-height:15px;
+}
+#padres{background:var(--terr)}
+.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.family{text-align:center}
+.family h3{
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+  color:var(--paper);
+  font-weight:600;
+}
+.family p{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:18px;
+  line-height:1.55;
+  color:var(--cream-soft);
+}
+.cross{font-size:11px;vertical-align:super;color:var(--paper)}
+#padrinos{background:var(--terr-soft)}
+.editable{color:var(--muted);font-style:italic}
+#cuenta{background:var(--terr-deep)}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:30px}
+.count-item{text-align:center}
+.num{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;line-height:1;color:var(--paper)}
+.label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+#itinerario{background:var(--terr)}
+.timeline{margin:32px auto 0;max-width:380px}
+.event{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.event:last-child{border-bottom:1px solid var(--line)}
+.time{font-family:'Cormorant Garamond',Georgia,serif;color:var(--paper);font-size:24px;font-weight:600}
+.event h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;color:var(--paper)}
+.event p{font-size:13px;color:var(--muted);margin-top:3px}
+#ubicaciones{background:var(--terr-deep)}
+.location{padding:22px 0;border-top:1px solid var(--line);text-align:center}
+.location:last-child{border-bottom:1px solid var(--line)}
+.location h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:500;color:var(--paper)}
+.location p{font-size:13px;color:var(--muted);margin:6px 0 14px}
+.btn{
+  display:inline-block;
+  border:1px solid var(--paper);
+  color:var(--paper);
+  padding:9px 18px;
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:500;
+  transition:all .3s ease;
+}
+.btn:hover{background:var(--paper);color:var(--terr-dark)}
+#vestimenta{background:var(--terr)}
+.dress{margin-top:26px;text-align:center}
+.dress-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-style:italic;color:var(--paper)}
+.dress p{font-size:14px;color:var(--muted);line-height:1.6;margin:8px auto 20px;max-width:390px}
+.swatches{display:flex;justify-content:center;gap:10px}
+.sw{width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.sw1{background:#d7c1a5}.sw2{background:#8a9b92}.sw3{background:#c87954}.sw4{background:#3e6f66}.sw5{background:#e8ddd0}
+#regalos{background:var(--terr-deep)}
+.gift{max-width:450px;margin:25px auto 0;text-align:center}
+.gift p{font-size:15px;line-height:1.7;color:var(--cream-soft)}
+.envelope-note{margin-top:18px;font-size:13px!important;color:var(--paper)!important;font-style:italic}
+footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:center}
+.footer-names{font-family:'Pinyon Script',cursive;font-size:42px;line-height:1}
+.footer-date{margin-top:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+
+@media(max-width:430px){
+  section{padding:54px 14px}
+  .title{font-size:27px}
+  
+  .family-grid{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:24px;
+  }
+  .family h3{
+    font-size:11px;
+    letter-spacing:.16em;
+    margin-bottom:8px;
+  }
+  .family p{
+    font-size:15px;
+    line-height:1.42;
+  }
+  .event{grid-template-columns:64px 1fr;gap:12px}
+  .time{font-size:20px}
+  .event h3{font-size:19px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<section id="hero" class="hero">
+  <!-- ENCABEZADO: BODA, NOVIOS Y FECHA ARRIBA -->
+  <div class="hero-header">
+    <div class="hero-top">Nuestra boda</div>
+    <div class="hero-names">Isabeth &amp; Jesús</div>
+    <div class="hero-date">23 · enero · 2027</div>
+  </div>
+  
+  <!-- SOBRE Y FOTO METIDA EN EL CENTRO -->
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope-back"></div>
+    <img class="photo-card" src="img/foto-novios-1.jpeg" alt="Isabeth y Jesús">
+    <div class="envelope-front" id="envelope" aria-label="Toca o desliza para abrir la invitación">
+      <img class="seal" src="img/sello.png" alt="Sello de lacre botánico con flores">
+    </div>
+  </div>
+
+  <!-- TARJETA DE INVITADO EN LA BASE -->
+  <div>
+    <div class="hero-guest-card">
+      <div class="guest-eyebrow">Invitación de honor para</div>
+      <div class="guest-name" id="guestName">Familia por confirmar</div>
+      <div class="reserved">Hemos reservado <strong id="guestSeats">4 lugares</strong> para ti.</div>
+    </div>
+    <div class="open-hint">toca para abrir<span>↑</span></div>
+  </div>
+</section>
+
+<section id="bienvenida">
+  <div class="eyebrow">Con mucha alegría</div>
+  <h2 class="title">Queremos compartir contigo este día tan especial</h2>
+  <div class="divider"></div>
+  <p class="body">Queremos que nos acompañes en el día que unimos nuestras vidas para siempre. Hoy reafirmamos nuestros sentimientos ante Dios, ante los hombres y ante nosotros mismos, uniéndonos con amor y para siempre.</p>
+</section>
+
+<section id="foto">
+  <img class="editorial" src="img/foto-novios-2.jpeg" alt="Isabeth y Jesús">
+  <div class="caption">Dos almas, un camino y una vida por compartir.</div>
+</section>
+
+<section id="cancion">
+  <div class="eyebrow">Un pedacito de nosotros</div>
+  <h2 class="title">Nuestra canción</h2>
+  <div class="music-card">
+    <div class="music-note">♪</div>
+    <div class="music-title" id="songTitle">Desde cuando</div>
+    <div class="music-sub" id="songArtist">Alejandro Sanz</div>
+
+    <audio id="weddingAudio" src="audio/desde-cuando.mp3" preload="metadata"></audio>
+
+    <div class="music-controls">
+      <button type="button" class="music-btn" id="playToggleBtn" aria-label="Reproducir o pausar canción">
+        ▶ Reproducir
+      </button>
+    </div>
+
+    <div class="music-progress-wrap">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="seekBar" class="music-seek" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción">
+      <span id="durationTime">0:00</span>
+    </div>
+
+    <div class="music-status" id="musicStatus"></div>
+  </div>
+</section>
+
+<section id="padres">
+  <div class="eyebrow">Con la bendición de nuestras familias</div>
+  <h2 class="title">Nuestros padres</h2>
+  <div class="family-grid">
+    <div class="family">
+      <h3>Isabeth</h3>
+      <p>Maria Isabeth Alcocer Ucan <span class="cross">†</span><br>Reyes Gaspar Marfil Marfil</p>
+    </div>
+    <div class="family">
+      <h3>Jesús</h3>
+      <p>Aldara Alcocer Contreras<br>Manuel Salas Gonzalez</p>
+    </div>
+  </div>
+</section>
+
+<section id="padrinos">
+  <div class="eyebrow">Con cariño</div>
+  <h2 class="title">Nuestros padrinos</h2>
+  <div class="divider"></div>
+  <p class="body editable">Próximamente compartiremos sus nombres.</p>
+</section>
+
+<section id="cuenta">
+  <div class="eyebrow">Falta poco</div>
+  <h2 class="title">Cuenta regresiva</h2>
+  <div class="count-grid">
+    <div class="count-item"><div class="num" id="days">—</div><div class="label">días</div></div>
+    <div class="count-item"><div class="num" id="hours">—</div><div class="label">horas</div></div>
+    <div class="count-item"><div class="num" id="mins">—</div><div class="label">minutos</div></div>
+    <div class="count-item"><div class="num" id="secs">—</div><div class="label">segundos</div></div>
+  </div>
+</section>
+
+<section id="itinerario">
+  <div class="eyebrow">Acompáñanos</div>
+  <h2 class="title">Itinerario</h2>
+  <div class="timeline">
+    <div class="event">
+      <div class="time">12:00</div>
+      <div><h3>Misa</h3><p>Ceremonia religiosa</p></div>
+    </div>
+    <div class="event">
+      <div class="time">14:00</div>
+      <div><h3>Recepción</h3><p>Celebración y comida</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ubicaciones">
+  <div class="eyebrow">Guarda las ubicaciones</div>
+  <h2 class="title">Dónde nos vemos</h2>
+  <div class="divider"></div>
+  <div class="location">
+    <h3>Misa</h3>
+    <p>Consulta la ruta para llegar a la ceremonia.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/mYbnFpdee6L67qbQ9">Ver ubicación</a>
+  </div>
+  <div class="location">
+    <h3>Recepción</h3>
+    <p>Después de la ceremonia, celebraremos juntos.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/qcetGtuWrkJoZXXh6">Ver ubicación</a>
+  </div>
+</section>
+
+<section id="vestimenta">
+  <div class="eyebrow">Código de vestimenta</div>
+  <h2 class="title">Costero · Formal</h2>
+  <div class="dress">
+    <div class="dress-title">Elegante y fresco</div>
+    <p>Te invitamos a vestir de manera formal, cómoda y acorde con un ambiente de playa.</p>
+    <div class="swatches">
+      <span class="sw sw1"></span>
+      <span class="sw sw2"></span>
+      <span class="sw sw3"></span>
+      <span class="sw sw4"></span>
+      <span class="sw sw5"></span>
+    </div>
+  </div>
+</section>
+
+<section id="regalos">
+  <div class="eyebrow">Un detalle para nosotros</div>
+  <h2 class="title">Tu compañía es el mejor regalo</h2>
+  <div class="gift">
+    <p>En este día tan especial, el mejor regalo es tu compañía. Sin embargo, si deseas obsequiarnos algo, nos gustaría que fuera en efectivo.</p>
+    <p class="envelope-note">Para quienes deseen hacerlo, habrá sobres disponibles en la entrada de la recepción.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-names">Isabeth &amp; Jesús</div>
+  <div class="footer-date">23 de enero de 2027 · Con amor</div>
+</footer>
+</main>
+
+<script>
+const params = new URLSearchParams(location.search);
+const familia = params.get('familia');
+const cupos = params.get('cupos');
+if(familia) document.getElementById('guestName').textContent = familia;
+if(cupos){
+  const n = parseInt(cupos, 10);
+  document.getElementById('guestSeats').textContent = (Number.isFinite(n) ? n : cupos) + ' ' + ((Number(cupos) === 1) ? 'lugar' : 'lugares');
+}
+
+const audio = document.getElementById('weddingAudio');
+const playBtn = document.getElementById('playToggleBtn');
+const seekBar = document.getElementById('seekBar');
+const currentTimeEl = document.getElementById('currentTime');
+const durationTimeEl = document.getElementById('durationTime');
+const musicStatusEl = document.getElementById('musicStatus');
+
+function formatTime(sec){
+  if(!Number.isFinite(sec) || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ':' + String(s).padStart(2, '0');
+}
+
+function updatePlayUI(isPlaying){
+  playBtn.textContent = isPlaying ? '❚❚ Pausar' : '▶ Reproducir';
+  playBtn.classList.toggle('playing', isPlaying);
+}
+
+async function toggleMusic(){
+  if(!audio) return;
+  try{
+    if(audio.paused){
+      await audio.play();
+      updatePlayUI(true);
+      musicStatusEl.textContent = '';
+    } else {
+      audio.pause();
+      updatePlayUI(false);
+    }
+  } catch(err){
+    updatePlayUI(false);
+    musicStatusEl.textContent = 'Toca Reproducir para escuchar la canción.';
+  }
+}
+
+playBtn?.addEventListener('click', toggleMusic);
+
+audio?.addEventListener('loadedmetadata', () => {
+  durationTimeEl.textContent = formatTime(audio.duration);
+});
+
+audio?.addEventListener('timeupdate', () => {
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+  if(Number.isFinite(audio.duration) && audio.duration > 0){
+    seekBar.value = (audio.currentTime / audio.duration) * 100;
+  }
+});
+
+seekBar?.addEventListener('input', () => {
+  if(Number.isFinite(audio.duration) && audio.duration > 0){
+    audio.currentTime = (seekBar.value / 100) * audio.duration;
+  }
+});
+
+audio?.addEventListener('play', () => updatePlayUI(true));
+audio?.addEventListener('pause', () => updatePlayUI(false));
+audio?.addEventListener('ended', () => {
+  updatePlayUI(false);
+  seekBar.value = 0;
+  currentTimeEl.textContent = '0:00';
+});
+audio?.addEventListener('error', () => {
+  updatePlayUI(false);
+  musicStatusEl.textContent = 'No se encontró audio/desde-cuando.mp3 en la carpeta.';
+});
+
+const hero = document.getElementById('hero');
+const envelopeWrap = document.getElementById('envelopeWrap');
+let startY = null, moved = false, opened = false;
+
+function openInvite(){
+  if(opened) return;
+  opened = true;
+  hero.classList.add('opened');
+  audio?.play().then(() => {
+    updatePlayUI(true);
+    musicStatusEl.textContent = '';
+  }).catch(() => {});
+  setTimeout(() => {
+    document.getElementById('bienvenida').scrollIntoView({ behavior: 'smooth' });
+  }, 380);
+}
+
+envelopeWrap.addEventListener('pointerdown', e => {
+  startY = e.clientY;
+  moved = false;
+  envelopeWrap.setPointerCapture?.(e.pointerId);
+});
+envelopeWrap.addEventListener('pointermove', e => {
+  if(startY !== null && Math.abs(startY - e.clientY) > 10) moved = true;
+});
+envelopeWrap.addEventListener('pointerup', e => {
+  if(startY !== null && (startY - e.clientY > 30 || !moved)) openInvite();
+  startY = null;
+});
+envelopeWrap.addEventListener('click', openInvite);
+
+const target = new Date('2027-01-23T12:00:00');
+function tick(){
+  let d = target - new Date();
+  if(d < 0) d = 0;
+  const s = Math.floor(d / 1000);
+  const days = Math.floor(s / 86400);
+  const hours = Math.floor((s % 86400) / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+  document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
