@@ -493,7 +493,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
     <div class="music-title" id="songTitle">Desde cuando</div>
     <div class="music-sub" id="songArtist">Alejandro Sanz</div>
 
-    <audio id="weddingAudio" src="audio/desde-cuando.mp3" preload="metadata"></audio>
+    <audio id="weddingAudio" src="./audio/desde-cuando.mp3" preload="metadata"></audio>
 
     <div class="music-controls">
       <button type="button" class="music-btn" id="playToggleBtn" aria-label="Reproducir o pausar canción">
@@ -637,13 +637,18 @@ function updatePlayUI(isPlaying){
 
 function playMusicDirect(){
   if(!audio) return;
+
+  musicStatusEl.textContent = '';
   const p = audio.play();
+
   if(p && typeof p.then === 'function'){
     p.then(() => {
       updatePlayUI(true);
       musicStatusEl.textContent = '';
     }).catch(() => {
       updatePlayUI(false);
+      musicStatusEl.textContent =
+        'Si la canción no comienza, toca el botón Reproducir.';
     });
   }
 }
@@ -715,9 +720,16 @@ envelopeWrap.addEventListener('pointermove', e => {
   if(startY !== null && Math.abs(startY - e.clientY) > 10) moved = true;
 });
 envelopeWrap.addEventListener('pointerup', e => {
-  if(startY !== null && (startY - e.clientY > 30 || !moved)) openInvite();
+  // Si la persona desliza el sobre hacia arriba, abrir desde este gesto.
+  // Los toques normales se atienden en el evento click para evitar
+  // que el primer intento de audio consuma la activación del usuario.
+  if(startY !== null && startY - e.clientY > 30){
+    openInvite();
+  }
   startY = null;
 });
+
+// Al tocar el sobre, abrir la invitación e intentar reproducir la canción.
 envelopeWrap.addEventListener('click', openInvite);
 
 const target = new Date('2027-01-23T12:00:00');
