@@ -322,7 +322,7 @@ h1,h2,h3,p{margin:0}
   border:1px solid var(--paper);
   background:rgba(255,253,249,.08);
   color:var(--paper);
-  padding:8px 18px;
+  padding:10px 22px;
   border-radius:999px;
   font-family:'Montserrat',sans-serif;
   font-size:10px;
@@ -331,6 +331,7 @@ h1,h2,h3,p{margin:0}
   font-weight:500;
   cursor:pointer;
   transition:all .2s ease;
+  -webkit-tap-highlight-color:transparent;
 }
 .music-btn:hover,.music-btn.playing{
   background:var(--paper);
@@ -493,7 +494,9 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
     <div class="music-title" id="songTitle">Desde cuando</div>
     <div class="music-sub" id="songArtist">Alejandro Sanz</div>
 
-    <audio id="weddingAudio" src="audio/desde-cuando.mp3" preload="metadata"></audio>
+    <audio id="weddingAudio" preload="auto" playsinline>
+      <source src="audio/desde-cuando.mp3" type="audio/mpeg">
+    </audio>
 
     <div class="music-controls">
       <button type="button" class="music-btn" id="playToggleBtn" aria-label="Reproducir o pausar canción">
@@ -645,19 +648,24 @@ function updatePlayUI(isPlaying){
 function toggleMusic(){
   if(!audio) return;
   if(audio.paused){
+    musicStatusEl.textContent = 'Cargando canción...';
+    if(audio.readyState === 0){
+      audio.load();
+    }
     const p = audio.play();
     if(p && typeof p.then === 'function'){
       p.then(() => {
         updatePlayUI(true);
         musicStatusEl.textContent = '';
-      }).catch(() => {
+      }).catch((err) => {
         updatePlayUI(false);
-        musicStatusEl.textContent = 'No se pudo iniciar la reproducción.';
+        musicStatusEl.textContent = 'Toca de nuevo o revisa el volumen (' + (err && err.name ? err.name : 'bloqueado') + ').';
       });
     }
   } else {
     audio.pause();
     updatePlayUI(false);
+    musicStatusEl.textContent = '';
   }
 }
 
@@ -665,6 +673,11 @@ playBtn?.addEventListener('click', toggleMusic);
 
 audio?.addEventListener('loadedmetadata', () => {
   durationTimeEl.textContent = formatTime(audio.duration);
+});
+
+audio?.addEventListener('playing', () => {
+  updatePlayUI(true);
+  musicStatusEl.textContent = '';
 });
 
 audio?.addEventListener('timeupdate', () => {
@@ -680,10 +693,6 @@ seekBar?.addEventListener('input', () => {
   }
 });
 
-audio?.addEventListener('play', () => {
-  updatePlayUI(true);
-  musicStatusEl.textContent = '';
-});
 audio?.addEventListener('pause', () => updatePlayUI(false));
 audio?.addEventListener('ended', () => {
   updatePlayUI(false);
@@ -692,7 +701,8 @@ audio?.addEventListener('ended', () => {
 });
 audio?.addEventListener('error', () => {
   updatePlayUI(false);
-  musicStatusEl.textContent = 'No se encontró audio/desde-cuando.mp3.';
+  const code = audio.error ? audio.error.code : '';
+  musicStatusEl.textContent = 'Error al cargar audio/desde-cuando.mp3 (código ' + code + ').';
 });
 
 const hero = document.getElementById('hero');
