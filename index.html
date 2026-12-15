@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Con mucha alegría queremos compartir contigo este día tan especial. Abre tu invitación personalizada.">
 <meta name="twitter:image" content="https://tabascoalcocer-creator.github.io/boda-isabeth-jesus/img/foto-novios-1.jpeg">
 
-<title>Isabeth & Jesús · 23 de enero de 2027</title>
+<title>Isabeth &amp; Jesús · 23 de enero de 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -459,7 +459,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
     <div class="envelope-back"></div>
     <img class="photo-card" src="img/foto-novios-1.jpeg" alt="Isabeth y Jesús">
     <div class="envelope-front" id="envelope" aria-label="Toca o desliza para abrir la invitación">
-      <img class="seal" src="img/sello.webp" alt="Sello de lacre botánico con flores">
+      <img class="seal" src="img/sello.png" alt="Sello de lacre botánico con flores">
     </div>
   </div>
 
@@ -493,7 +493,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
     <div class="music-title" id="songTitle">Desde cuando</div>
     <div class="music-sub" id="songArtist">Alejandro Sanz</div>
 
-    <audio id="weddingAudio" src="./audio/desde-cuando.mp3" preload="metadata"></audio>
+    <audio id="weddingAudio" src="audio/desde-cuando.mp3" preload="metadata"></audio>
 
     <div class="music-controls">
       <button type="button" class="music-btn" id="playToggleBtn" aria-label="Reproducir o pausar canción">
@@ -532,10 +532,10 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   <div class="divider"></div>
   <div class="family-grid">
     <div class="family">
-      <p style="font-size: 13.5px;">Alex Alfredo Rivero Alcocer<br>Faviola Yanet Peniche Pérez</p>
+      <p>Alex Alfredo Rivero Alcocer<br>Faviola Yanet Peniche Pérez</p>
     </div>
     <div class="family">
-      <p style="font-size: 13.5px;">María Elizabeth Parra Castañeda<br>José Trinidad Alcocer Rosado</p>
+      <p>María Elizabeth Parra Castañeda<br>José Trinidad Alcocer Rosado</p>
     </div>
   </div>
 </section>
@@ -642,28 +642,19 @@ function updatePlayUI(isPlaying){
   playBtn.classList.toggle('playing', isPlaying);
 }
 
-function playMusicDirect(){
-  if(!audio) return;
-
-  musicStatusEl.textContent = '';
-  const p = audio.play();
-
-  if(p && typeof p.then === 'function'){
-    p.then(() => {
-      updatePlayUI(true);
-      musicStatusEl.textContent = '';
-    }).catch(() => {
-      updatePlayUI(false);
-      musicStatusEl.textContent =
-        'Si la canción no comienza, toca el botón Reproducir.';
-    });
-  }
-}
-
 function toggleMusic(){
   if(!audio) return;
   if(audio.paused){
-    playMusicDirect();
+    const p = audio.play();
+    if(p && typeof p.then === 'function'){
+      p.then(() => {
+        updatePlayUI(true);
+        musicStatusEl.textContent = '';
+      }).catch(() => {
+        updatePlayUI(false);
+        musicStatusEl.textContent = 'No se pudo iniciar la reproducción.';
+      });
+    }
   } else {
     audio.pause();
     updatePlayUI(false);
@@ -701,7 +692,7 @@ audio?.addEventListener('ended', () => {
 });
 audio?.addEventListener('error', () => {
   updatePlayUI(false);
-  musicStatusEl.textContent = 'No se pudo cargar audio/desde-cuando.mp3.';
+  musicStatusEl.textContent = 'No se encontró audio/desde-cuando.mp3.';
 });
 
 const hero = document.getElementById('hero');
@@ -712,7 +703,6 @@ function openInvite(){
   if(opened) return;
   opened = true;
   hero.classList.add('opened');
-  playMusicDirect();
   setTimeout(() => {
     document.getElementById('bienvenida').scrollIntoView({ behavior: 'smooth' });
   }, 380);
@@ -727,16 +717,9 @@ envelopeWrap.addEventListener('pointermove', e => {
   if(startY !== null && Math.abs(startY - e.clientY) > 10) moved = true;
 });
 envelopeWrap.addEventListener('pointerup', e => {
-  // Si la persona desliza el sobre hacia arriba, abrir desde este gesto.
-  // Los toques normales se atienden en el evento click para evitar
-  // que el primer intento de audio consuma la activación del usuario.
-  if(startY !== null && startY - e.clientY > 30){
-    openInvite();
-  }
+  if(startY !== null && (startY - e.clientY > 30 || !moved)) openInvite();
   startY = null;
 });
-
-// Al tocar el sobre, abrir la invitación e intentar reproducir la canción.
 envelopeWrap.addEventListener('click', openInvite);
 
 const target = new Date('2027-01-23T12:00:00');
