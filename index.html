@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Con mucha alegría queremos compartir contigo este día tan especial. Abre tu invitación personalizada.">
 <meta name="twitter:image" content="https://tabascoalcocer-creator.github.io/boda-isabeth-jesus/img/foto-novios-1.jpeg">
 
-<title>Isabeth & Jesús · 23 de enero de 2027</title>
+<title>Isabeth &amp; Jesús · 23 de enero de 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -204,7 +204,6 @@ h1,h2,h3,p{margin:0}
   z-index:4;
 }
 
-/* Sello nítido sin filtros pesados */
 .seal{
   position:absolute;
   z-index:5;
@@ -458,9 +457,9 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   
   <div class="envelope-wrap" id="envelopeWrap">
     <div class="envelope-back"></div>
-    <img class="photo-card" src="img/foto-novios-1.jpeg" alt="Isabeth y Jesús">
+    <img class="photo-card" src="img/foto-novios-1.jpeg" alt="Isabeth y Jesús" decoding="async">
     <div class="envelope-front" id="envelope" aria-label="Toca o desliza para abrir la invitación">
-      <img class="seal" src="img/sello.png" alt="Sello de lacre botánico con flores">
+      <img class="seal" src="img/sello.png" alt="Sello de lacre botánico con flores" decoding="sync">
     </div>
   </div>
 
@@ -482,7 +481,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
 </section>
 
 <section id="foto">
-  <img class="editorial" src="img/foto-novios-2.jpeg" alt="Isabeth y Jesús">
+  <img class="editorial" src="img/foto-novios-2.jpeg" alt="Isabeth y Jesús" loading="lazy" decoding="async">
   <div class="caption">Dos almas, un camino y una vida por compartir.</div>
 </section>
 
@@ -623,6 +622,7 @@ const seekBar = document.getElementById('seekBar');
 const currentTimeEl = document.getElementById('currentTime');
 const durationTimeEl = document.getElementById('durationTime');
 const musicStatusEl = document.getElementById('musicStatus');
+let pendingPlay = false;
 
 function formatTime(sec){
   if(!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -636,20 +636,35 @@ function updatePlayUI(isPlaying){
   playBtn.classList.toggle('playing', isPlaying);
 }
 
+async function startPlayback(showHintIfBlocked){
+  if(!audio) return false;
+  try{
+    if(audio.readyState === 0){
+      audio.load();
+    }
+    await audio.play();
+    pendingPlay = false;
+    updatePlayUI(true);
+    musicStatusEl.textContent = '';
+    return true;
+  } catch(err){
+    pendingPlay = true;
+    updatePlayUI(false);
+    if(showHintIfBlocked){
+      musicStatusEl.textContent = 'Toca Reproducir para escuchar "Desde cuando".';
+    }
+    return false;
+  }
+}
+
 async function toggleMusic(){
   if(!audio) return;
-  try{
-    if(audio.paused){
-      await audio.play();
-      updatePlayUI(true);
-      musicStatusEl.textContent = '';
-    } else {
-      audio.pause();
-      updatePlayUI(false);
-    }
-  } catch(err){
+  if(audio.paused){
+    await startPlayback(true);
+  } else {
+    pendingPlay = false;
+    audio.pause();
     updatePlayUI(false);
-    musicStatusEl.textContent = 'Toca Reproducir para escuchar la canción.';
   }
 }
 
@@ -657,6 +672,13 @@ playBtn?.addEventListener('click', toggleMusic);
 
 audio?.addEventListener('loadedmetadata', () => {
   durationTimeEl.textContent = formatTime(audio.duration);
+});
+
+audio?.addEventListener('canplay', () => {
+  durationTimeEl.textContent = formatTime(audio.duration);
+  if(pendingPlay && audio.paused){
+    startPlayback(false);
+  }
 });
 
 audio?.addEventListener('timeupdate', () => {
@@ -672,16 +694,22 @@ seekBar?.addEventListener('input', () => {
   }
 });
 
-audio?.addEventListener('play', () => updatePlayUI(true));
+audio?.addEventListener('play', () => {
+  pendingPlay = false;
+  updatePlayUI(true);
+  musicStatusEl.textContent = '';
+});
 audio?.addEventListener('pause', () => updatePlayUI(false));
 audio?.addEventListener('ended', () => {
+  pendingPlay = false;
   updatePlayUI(false);
   seekBar.value = 0;
   currentTimeEl.textContent = '0:00';
 });
 audio?.addEventListener('error', () => {
+  pendingPlay = false;
   updatePlayUI(false);
-  musicStatusEl.textContent = 'No se encontró audio/desde-cuando.mp3 en la carpeta.';
+  musicStatusEl.textContent = 'No se pudo cargar audio/desde-cuando.mp3.';
 });
 
 const hero = document.getElementById('hero');
@@ -692,10 +720,8 @@ function openInvite(){
   if(opened) return;
   opened = true;
   hero.classList.add('opened');
-  audio?.play().then(() => {
-    updatePlayUI(true);
-    musicStatusEl.textContent = '';
-  }).catch(() => {});
+  pendingPlay = true;
+  startPlayback(false);
   setTimeout(() => {
     document.getElementById('bienvenida').scrollIntoView({ behavior: 'smooth' });
   }, 380);
