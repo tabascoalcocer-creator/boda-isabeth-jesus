@@ -376,7 +376,14 @@ h1,h2,h3,p{margin:0}
   line-height:1.55;
   color:var(--cream-soft);
 }
-.cross{font-size:11px;vertical-align:super;color:var(--paper)}
+.cross{
+  font-size:15px;
+  line-height:1;
+  vertical-align:baseline;
+  margin-left:3px;
+  font-weight:600;
+  color:var(--paper);
+}
 #padrinos{background:var(--terr-soft)}
 .editable{color:var(--muted);font-style:italic}
 #cuenta{background:var(--terr-deep)}
@@ -441,6 +448,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
     font-size:15px;
     line-height:1.42;
   }
+  .cross{font-size:14px}
   .event{grid-template-columns:64px 1fr;gap:12px}
   .time{font-size:20px}
   .event h3{font-size:19px}
@@ -494,9 +502,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
     <div class="music-title" id="songTitle">Desde cuando</div>
     <div class="music-sub" id="songArtist">Alejandro Sanz</div>
 
-    <audio id="weddingAudio" preload="auto" playsinline>
-      <source src="audio/desde_cuando.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="weddingAudio" src="audio/desde_cuando.mp3" preload="metadata" playsinline></audio>
 
     <div class="music-controls">
       <button type="button" class="music-btn" id="playToggleBtn" aria-label="Reproducir o pausar canción">
@@ -520,7 +526,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   <div class="family-grid">
     <div class="family">
       <h3>Isabeth</h3>
-      <p>Maria Isabeth Alcocer Ucan <span class="cross">†</span><br>Reyes Gaspar Marfil Marfil</p>
+      <p>Maria Isabeth Alcocer Ucan<span class="cross">†</span><br>Reyes Gaspar Marfil Marfil</p>
     </div>
     <div class="family">
       <h3>Jesús</h3>
@@ -538,7 +544,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
       <p style="font-size: 13.5px;">Alex Alfredo Rivero Alcocer<br>Faviola Yanet Peniche Pérez</p>
     </div>
     <div class="family">
-      <p style="font-size: 13.5px;">María Elizabeth Parra Castañeda<br>José Trinidad Alcocer Rosado</p>
+      <p style="font-size: 13.5px;">José Trinidad Alcocer Rosado<br>María Elizabeth Parra Castañeda</p>
     </div>
   </div>
 </section>
@@ -632,6 +638,7 @@ const seekBar = document.getElementById('seekBar');
 const currentTimeEl = document.getElementById('currentTime');
 const durationTimeEl = document.getElementById('durationTime');
 const musicStatusEl = document.getElementById('musicStatus');
+let waitingForBuffer = false;
 
 function formatTime(sec){
   if(!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -645,24 +652,34 @@ function updatePlayUI(isPlaying){
   playBtn.classList.toggle('playing', isPlaying);
 }
 
+function attemptPlay(){
+  if(!audio) return;
+  const p = audio.play();
+  if(p && typeof p.then === 'function'){
+    p.then(() => {
+      waitingForBuffer = false;
+      updatePlayUI(true);
+      musicStatusEl.textContent = '';
+    }).catch((err) => {
+      if(err && err.name === 'AbortError'){
+        waitingForBuffer = true;
+        musicStatusEl.textContent = 'Cargando canción...';
+        return;
+      }
+      waitingForBuffer = false;
+      updatePlayUI(false);
+      musicStatusEl.textContent = 'No se pudo iniciar la reproducción.';
+    });
+  }
+}
+
 function toggleMusic(){
   if(!audio) return;
   if(audio.paused){
     musicStatusEl.textContent = 'Cargando canción...';
-    if(audio.readyState === 0){
-      audio.load();
-    }
-    const p = audio.play();
-    if(p && typeof p.then === 'function'){
-      p.then(() => {
-        updatePlayUI(true);
-        musicStatusEl.textContent = '';
-      }).catch((err) => {
-        updatePlayUI(false);
-        musicStatusEl.textContent = 'Toca de nuevo o revisa el volumen (' + (err && err.name ? err.name : 'bloqueado') + ').';
-      });
-    }
+    attemptPlay();
   } else {
+    waitingForBuffer = false;
     audio.pause();
     updatePlayUI(false);
     musicStatusEl.textContent = '';
@@ -675,7 +692,17 @@ audio?.addEventListener('loadedmetadata', () => {
   durationTimeEl.textContent = formatTime(audio.duration);
 });
 
+audio?.addEventListener('canplay', () => {
+  if(Number.isFinite(audio.duration) && audio.duration > 0){
+    durationTimeEl.textContent = formatTime(audio.duration);
+  }
+  if(waitingForBuffer && audio.paused){
+    attemptPlay();
+  }
+});
+
 audio?.addEventListener('playing', () => {
+  waitingForBuffer = false;
   updatePlayUI(true);
   musicStatusEl.textContent = '';
 });
@@ -695,14 +722,15 @@ seekBar?.addEventListener('input', () => {
 
 audio?.addEventListener('pause', () => updatePlayUI(false));
 audio?.addEventListener('ended', () => {
+  waitingForBuffer = false;
   updatePlayUI(false);
   seekBar.value = 0;
   currentTimeEl.textContent = '0:00';
 });
 audio?.addEventListener('error', () => {
+  waitingForBuffer = false;
   updatePlayUI(false);
-  const code = audio.error ? audio.error.code : '';
-  musicStatusEl.textContent = 'Error al cargar audio/desde-cuando.mp3 (código ' + code + ').';
+  musicStatusEl.textContent = 'No se encontró audio/desde-cuando.mp3.';
 });
 
 const hero = document.getElementById('hero');
