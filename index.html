@@ -377,12 +377,20 @@ h1,h2,h3,p{margin:0}
   color:var(--cream-soft);
 }
 .cross{
-  font-size:19px;
-  line-height:1;
-  vertical-align:baseline;
-  margin-left:3px;
-  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:22px;
+  height:27px;
+  vertical-align:middle;
+  margin-left:5px;
+  transform:translateY(-2px);
   color:var(--paper);
+}
+.cross svg{
+  width:100%;
+  height:100%;
+  display:block;
 }
 #padrinos{background:var(--terr-soft)}
 .editable{color:var(--muted);font-style:italic}
@@ -448,7 +456,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
     font-size:15px;
     line-height:1.42;
   }
-  .cross{font-size:18px}
+  .cross{width:20px;height:25px;transform:translateY(-2px)}
   .event{grid-template-columns:64px 1fr;gap:12px}
   .time{font-size:20px}
   .event h3{font-size:19px}
@@ -526,7 +534,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   <div class="family-grid">
     <div class="family">
       <h3>Isabeth</h3>
-      <p>Maria Isabeth Alcocer Ucan<span class="cross">†</span><br>Reyes Gaspar Marfil Marfil</p>
+      <p>Maria Isabeth Alcocer Ucan<span class="cross" aria-label="Q.E.P.D."><svg viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2V28M4 10H20" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><br>Reyes Gaspar Marfil Marfil</p>
     </div>
     <div class="family">
       <h3>Jesús</h3>
@@ -541,7 +549,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   <div class="divider"></div>
   <div class="family-grid">
     <div class="family">
-      <p style="font-size: 13.5px;">Alex Alfredo Rivero Alcocer<br>Faviola Yanet Peniche Pérez</p>
+      <p style="font-size: 13.5px;">Alex Alfredo Rivero Alcocer<br>Fabiola Yanet Peniche Pérez</p>
     </div>
     <div class="family">
       <p style="font-size: 13.5px;">José Trinidad Alcocer Rosado<br>María Elizabeth Parra Castañeda</p>
@@ -730,7 +738,7 @@ audio?.addEventListener('ended', () => {
 audio?.addEventListener('error', () => {
   waitingForBuffer = false;
   updatePlayUI(false);
-  musicStatusEl.textContent = 'No se encontró audio/desde-cuando.mp3.';
+  musicStatusEl.textContent = 'No se encontró audio/desde_cuando.mp3.';
 });
 
 const hero = document.getElementById('hero');
