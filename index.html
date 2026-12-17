@@ -749,16 +749,6 @@ function openInvite(){
   if(opened) return;
   opened = true;
   hero.classList.add('opened');
-  if(audio && audio.paused){
-    const p = audio.play();
-    if(p && typeof p.then === 'function'){
-      p.then(() => {
-        waitingForBuffer = false;
-        updatePlayUI(true);
-        musicStatusEl.textContent = '';
-      }).catch(() => {});
-    }
-  }
   setTimeout(() => {
     document.getElementById('bienvenida').scrollIntoView({ behavior: 'smooth' });
   }, 380);
