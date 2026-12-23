@@ -359,7 +359,16 @@ h1,h2,h3,p{margin:0}
   min-height:15px;
 }
 #padres{background:var(--terr)}
-.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+#padrinos{background:var(--terr-soft)}
+#padres .family-grid,
+#padrinos .family-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  max-width:480px;
+  margin:30px auto 0;
+  align-items:start;
+}
 .family{text-align:center}
 .family h3{
   font-family:'Montserrat',sans-serif;
@@ -372,9 +381,26 @@ h1,h2,h3,p{margin:0}
 }
 .family p{
   font-family:'Cormorant Garamond',Georgia,serif;
-  font-size:18px;
+  font-size:19.5px;
+  font-weight:600;
+  line-height:1.5;
+  color:var(--paper);
+}
+.memorial-note{
+  display:block;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:15px;
+  line-height:1.35;
+  color:var(--muted);
+  margin:4px 0 6px;
+}
+#padrinos .family p{
+  font-size:18.5px;
+  font-weight:600;
   line-height:1.55;
-  color:var(--cream-soft);
+  color:var(--paper);
 }
 .cross{
   display:inline-flex;
@@ -392,7 +418,6 @@ h1,h2,h3,p{margin:0}
   height:100%;
   display:block;
 }
-#padrinos{background:var(--terr-soft)}
 .editable{color:var(--muted);font-style:italic}
 #cuenta{background:var(--terr-deep)}
 .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:30px}
@@ -442,19 +467,25 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
 @media(max-width:430px){
   section{padding:54px 14px}
   .title{font-size:27px}
-  .family-grid{
+  #padres .family-grid,
+  #padrinos .family-grid{
     grid-template-columns:1fr 1fr;
     gap:10px;
-    margin-top:24px;
+    margin:24px auto 0;
   }
   .family h3{
     font-size:11px;
     letter-spacing:.16em;
     margin-bottom:8px;
   }
-  .family p{
+  .family p,
+  #padrinos .family p{
     font-size:15px;
-    line-height:1.42;
+    line-height:1.45;
+  }
+  .memorial-note{
+    font-size:13.5px;
+    margin:3px 0 5px;
   }
   .cross{width:20px;height:25px;transform:translateY(-2px)}
   .event{grid-template-columns:64px 1fr;gap:12px}
@@ -499,7 +530,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
 
 <section id="foto">
   <img class="editorial" src="img/foto-novios-2.jpeg" alt="Isabeth y Jesús">
-  <div class="caption">Dos corazones, un solo amor y Dios como el tercer cordón que fotalece nuestra unión.</div>
+  <div class="caption">Dos corazones, un solo amor y Dios como el tercer cordón que fortalece nuestra unión.</div>
 </section>
 
 <section id="cancion">
@@ -534,7 +565,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   <div class="family-grid">
     <div class="family">
       <h3>Isabeth</h3>
-      <p>Maria Isabeth Alcocer Ucan<span class="cross" aria-label="Q.E.P.D."><svg viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2V28M4 10H20" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><p>"Siempre presente en nuestros corazones"<br>Reyes Gaspar Marfil Marfil</p>
+      <p>Maria Isabeth Alcocer Ucan<span class="cross" aria-label="Q.E.P.D."><svg viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2V28M4 10H20" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="memorial-note">“Siempre presente en nuestros corazones”</span>Reyes Gaspar Marfil Marfil</p>
     </div>
     <div class="family">
       <h3>Jesús</h3>
@@ -549,10 +580,10 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   <div class="divider"></div>
   <div class="family-grid">
     <div class="family">
-      <p style="font-size: 13.5px;">Alex Alfredo Rivero Alcocer<br>Fabiola Yanet Peniche Pérez</p>
+      <p>Alex Alfredo Rivero Alcocer<br>Faviola Yanet Peniche Pérez</p>
     </div>
     <div class="family">
-      <p style="font-size: 13.5px;">José Trinidad Alcocer Rosado<br>María Elizabeth Parra Castañeda</p>
+      <p>José Trinidad Alcocer Rosado<br>María Elizabeth Parra Castañeda</p>
     </div>
   </div>
 </section>
