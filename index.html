@@ -25,21 +25,22 @@
 <style>
 :root{
   --terr:#A8562E;
-  --terr-soft:#B35E35;
-  --terr-deep:#8E4422;
-  --terr-dark:#6E3216;
-  --paper:#FBF6EB;
-  --cream-soft:rgba(251,246,235,.88);
+  --sand:#F5EFE4;
+  --linen:#ECE2D2;
   --lagoon:#3E6F66;
-  --ink:#FFFDF9;
-  --muted:rgba(255,253,249,.82);
-  --line:rgba(255,253,249,.22);
+  --lagoon-deep:#325B53;
+  --lagoon-dark:#264640;
+  --paper:#FBF6EB;
+  --ink:#3B2D26;
+  --ink-muted:#6F5D53;
+  --line-dark:rgba(59,45,38,.18);
+  --line-light:rgba(251,246,235,.26);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:#7c3e20;
+  background:#dfd4c3;
   color:var(--ink);
   font-family:'Montserrat',sans-serif;
   font-weight:300;
@@ -48,9 +49,9 @@ body{
 .page{
   width:min(600px,100%);
   margin:auto;
-  background:var(--terr);
+  background:var(--sand);
   overflow:hidden;
-  box-shadow:0 0 40px rgba(0,0,0,.22);
+  box-shadow:0 0 40px rgba(38,52,48,.16);
 }
 section{padding:78px 28px}
 h1,h2,h3,p{margin:0}
@@ -59,7 +60,7 @@ h1,h2,h3,p{margin:0}
   font-size:10px;
   letter-spacing:.26em;
   text-transform:uppercase;
-  color:var(--muted);
+  color:var(--ink-muted);
   text-align:center;
   font-weight:500;
 }
@@ -71,28 +72,28 @@ h1,h2,h3,p{margin:0}
   text-align:center;
   margin-top:12px;
   letter-spacing:.02em;
-  color:var(--paper);
+  color:var(--ink);
 }
 .body{
   font-family:'Cormorant Garamond',Georgia,serif;
   font-size:19px;
   line-height:1.7;
   text-align:center;
-  color:var(--cream-soft);
+  color:var(--ink);
 }
 .divider{
   width:48px;
   height:1px;
-  background:var(--paper);
-  opacity:.35;
+  background:var(--ink);
+  opacity:.28;
   margin:24px auto;
 }
 
-/* HERO / PORTADA EQUILIBRADA */
+/* HERO / PORTADA SE CONSERVA EN TERRACOTA */
 #hero{
   min-height:100svh;
   background:linear-gradient(145deg,#b8663e 0%,var(--terr) 55%,#8f4523 100%);
-  color:white;
+  color:#FFFDF9;
   padding:36px 20px 24px;
   display:flex;
   flex-direction:column;
@@ -100,6 +101,13 @@ h1,h2,h3,p{margin:0}
   justify-content:space-between;
   position:relative;
 }
+#hero .hero-top,
+#hero .hero-names,
+#hero .hero-date,
+#hero .guest-eyebrow,
+#hero .guest-name,
+#hero .reserved,
+#hero .open-hint{color:#FFFDF9}
 
 .hero-header{
   text-align:center;
@@ -287,30 +295,45 @@ h1,h2,h3,p{margin:0}
   transition:opacity .25s;
 }
 
-/* SECCIONES INTERIORES EN TERRACOTA */
-#bienvenida{background:var(--terr)}
-#foto{padding:0 28px 72px;background:var(--terr)}
-.editorial{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;box-shadow:0 10px 22px rgba(35,14,6,.24)}
+/* SECCIONES INTERIORES PLAYERAS (ARENA, LINO Y VERDE LAGUNA) */
+#bienvenida{background:var(--sand)}
+#foto{padding:0 28px 72px;background:var(--linen)}
+.editorial{
+  width:100%;
+  display:block;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border-radius:3px;
+  box-shadow:0 12px 24px rgba(59,45,38,.16);
+}
 .caption{
   text-align:center;
   font-family:'Cormorant Garamond',Georgia,serif;
   font-style:italic;
   font-size:21px;
   margin-top:16px;
-  color:var(--paper);
+  color:var(--ink);
 }
-#cancion{background:var(--terr-deep);padding-top:56px;padding-bottom:72px}
+
+#cancion{background:var(--lagoon);padding-top:56px;padding-bottom:72px}
+#cancion .eyebrow,
+#cancion .title,
+#cancion .music-note,
+#cancion .music-title,
+#cancion .music-sub,
+#cancion .music-progress-wrap,
+#cancion .music-status{color:var(--paper)}
 .music-card{
   max-width:390px;
   margin:26px auto 0;
   text-align:center;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
+  border-top:1px solid var(--line-light);
+  border-bottom:1px solid var(--line-light);
   padding:24px 18px;
 }
-.music-note{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:var(--paper);line-height:1}
-.music-title{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:25px;margin-top:8px;color:var(--paper)}
-.music-sub{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.music-note{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;line-height:1}
+.music-title{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:25px;margin-top:8px}
+.music-sub{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:5px}
 .music-controls{
   display:flex;
   align-items:center;
@@ -320,7 +343,7 @@ h1,h2,h3,p{margin:0}
 }
 .music-btn{
   border:1px solid var(--paper);
-  background:rgba(255,253,249,.08);
+  background:rgba(251,246,235,.12);
   color:var(--paper);
   padding:10px 22px;
   border-radius:999px;
@@ -335,7 +358,7 @@ h1,h2,h3,p{margin:0}
 }
 .music-btn:hover,.music-btn.playing{
   background:var(--paper);
-  color:var(--terr-dark);
+  color:var(--lagoon-dark);
 }
 .music-progress-wrap{
   margin-top:16px;
@@ -344,7 +367,7 @@ h1,h2,h3,p{margin:0}
   gap:10px;
   font-size:10px;
   letter-spacing:.08em;
-  color:var(--muted);
+  opacity:.9;
 }
 .music-seek{
   flex:1;
@@ -355,11 +378,12 @@ h1,h2,h3,p{margin:0}
 .music-status{
   margin-top:10px;
   font-size:11px;
-  color:var(--muted);
+  opacity:.9;
   min-height:15px;
 }
-#padres{background:var(--terr)}
-#padrinos{background:var(--terr-soft)}
+
+#padres{background:var(--sand)}
+#padrinos{background:var(--linen)}
 #padres .family-grid,
 #padrinos .family-grid{
   display:grid;
@@ -376,7 +400,7 @@ h1,h2,h3,p{margin:0}
   letter-spacing:.2em;
   text-transform:uppercase;
   margin-bottom:12px;
-  color:var(--paper);
+  color:var(--lagoon-deep);
   font-weight:600;
 }
 .family p{
@@ -384,7 +408,7 @@ h1,h2,h3,p{margin:0}
   font-size:19.5px;
   font-weight:600;
   line-height:1.5;
-  color:var(--paper);
+  color:var(--ink);
 }
 .name-cross{
   display:inline-flex;
@@ -399,14 +423,14 @@ h1,h2,h3,p{margin:0}
   font-weight:400;
   font-size:15px;
   line-height:1.35;
-  color:var(--muted);
+  color:var(--ink-muted);
   margin:3px 0 6px;
 }
 #padrinos .family p{
   font-size:18.5px;
   font-weight:600;
   line-height:1.55;
-  color:var(--paper);
+  color:var(--ink);
 }
 .cross{
   display:inline-flex;
@@ -417,7 +441,7 @@ h1,h2,h3,p{margin:0}
   vertical-align:middle;
   margin-left:4px;
   transform:translateY(-2px);
-  color:var(--paper);
+  color:var(--terr);
   flex-shrink:0;
 }
 .cross svg{
@@ -425,24 +449,37 @@ h1,h2,h3,p{margin:0}
   height:100%;
   display:block;
 }
-.editable{color:var(--muted);font-style:italic}
-#cuenta{background:var(--terr-deep)}
+
+#cuenta{background:var(--lagoon-deep)}
+#cuenta .eyebrow,
+#cuenta .title,
+#cuenta .num,
+#cuenta .label{color:var(--paper)}
+#cuenta .label{opacity:.85}
 .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:30px}
 .count-item{text-align:center}
-.num{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;line-height:1;color:var(--paper)}
-.label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-#itinerario{background:var(--terr)}
+.num{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;line-height:1}
+.label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+
+#itinerario{background:var(--sand)}
 .timeline{margin:32px auto 0;max-width:380px}
-.event{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
-.event:last-child{border-bottom:1px solid var(--line)}
-.time{font-family:'Cormorant Garamond',Georgia,serif;color:var(--paper);font-size:24px;font-weight:600}
-.event h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;color:var(--paper)}
-.event p{font-size:13px;color:var(--muted);margin-top:3px}
-#ubicaciones{background:var(--terr-deep)}
-.location{padding:22px 0;border-top:1px solid var(--line);text-align:center}
-.location:last-child{border-bottom:1px solid var(--line)}
-.location h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:500;color:var(--paper)}
-.location p{font-size:13px;color:var(--muted);margin:6px 0 14px}
+.event{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line-dark)}
+.event:last-child{border-bottom:1px solid var(--line-dark)}
+.time{font-family:'Cormorant Garamond',Georgia,serif;color:var(--lagoon-deep);font-size:24px;font-weight:600}
+.event h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;color:var(--ink)}
+.event p{font-size:13px;color:var(--ink-muted);margin-top:3px}
+
+#ubicaciones{background:var(--lagoon)}
+#ubicaciones .eyebrow,
+#ubicaciones .title,
+#ubicaciones .location h3,
+#ubicaciones .location p{color:var(--paper)}
+#ubicaciones .divider{background:var(--paper);opacity:.35}
+#ubicaciones .location p{opacity:.88}
+.location{padding:22px 0;border-top:1px solid var(--line-light);text-align:center}
+.location:last-child{border-bottom:1px solid var(--line-light)}
+.location h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:500}
+.location p{font-size:13px;margin:6px 0 14px}
 .btn{
   display:inline-block;
   border:1px solid var(--paper);
@@ -455,19 +492,27 @@ h1,h2,h3,p{margin:0}
   font-weight:500;
   transition:all .2s ease;
 }
-.btn:hover{background:var(--paper);color:var(--terr-dark)}
-#vestimenta{background:var(--terr)}
+.btn:hover{background:var(--paper);color:var(--lagoon-dark)}
+
+#vestimenta{background:var(--sand)}
 .dress{margin-top:26px;text-align:center}
-.dress-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-style:italic;color:var(--paper)}
-.dress p{font-size:14px;color:var(--muted);line-height:1.6;margin:8px auto 20px;max-width:390px}
+.dress-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-style:italic;color:var(--lagoon-deep)}
+.dress p{font-size:14px;color:var(--ink-muted);line-height:1.6;margin:8px auto 20px;max-width:390px}
 .swatches{display:flex;justify-content:center;gap:10px}
-.sw{width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.sw{width:27px;height:27px;border-radius:50%;border:1px solid rgba(59,45,38,.25)}
 .sw1{background:#d7c1a5}.sw2{background:#8a9b92}.sw3{background:#c87954}.sw4{background:#3e6f66}.sw5{background:#e8ddd0}
-#regalos{background:var(--terr-deep)}
+
+#regalos{background:var(--lagoon-deep)}
+#regalos .eyebrow,
+#regalos .title,
+#regalos .gift p,
+#regalos .envelope-note{color:var(--paper)}
+#regalos .gift p{opacity:.92}
 .gift{max-width:450px;margin:25px auto 0;text-align:center}
-.gift p{font-size:15px;line-height:1.7;color:var(--cream-soft)}
-.envelope-note{margin-top:18px;font-size:13px!important;color:var(--paper)!important;font-style:italic}
-footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:center}
+.gift p{font-size:15px;line-height:1.7}
+.envelope-note{margin-top:18px;font-size:13px!important;font-style:italic}
+
+footer{background:var(--lagoon-dark);color:var(--paper);padding:64px 28px;text-align:center}
 .footer-names{font-family:'Pinyon Script',cursive;font-size:42px;line-height:1}
 .footer-date{margin-top:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
 
@@ -536,7 +581,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
 </section>
 
 <section id="foto">
-  <img class="editorial" src="img/foto-novios_2.jpeg" alt="Isabeth y Jesús">
+  <img class="editorial" src="img/foto-novios-2.jpeg" alt="Isabeth y Jesús">
   <div class="caption">Dos corazones, un solo amor y Dios como el tercer cordón que fortalece nuestra unión.</div>
 </section>
 
@@ -587,7 +632,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   <div class="divider"></div>
   <div class="family-grid">
     <div class="family">
-      <p>Alex Alfredo Rivero Alcocer<br>Fabiola Yanet Peniche Pérez</p>
+      <p>Alex Alfredo Rivero Alcocer<br>Faviola Yanet Peniche Pérez</p>
     </div>
     <div class="family">
       <p>José Trinidad Alcocer Rosado<br>María Elizabeth Parra Castañeda</p>
