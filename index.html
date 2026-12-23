@@ -384,6 +384,14 @@ h1,h2,h3,p{margin:0}
 
 #padres{background:var(--sand)}
 #padrinos{background:var(--linen)}
+.godparents-note{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:17px;
+  color:var(--lagoon-deep);
+  text-align:center;
+  margin-top:6px;
+}
 #padres .family-grid,
 #padrinos .family-grid{
   display:grid;
@@ -519,6 +527,7 @@ footer{background:var(--lagoon-dark);color:var(--paper);padding:64px 28px;text-a
 @media(max-width:430px){
   section{padding:54px 12px}
   .title{font-size:27px}
+  .godparents-note{font-size:15.5px}
   #padres .family-grid,
   #padrinos .family-grid{
     grid-template-columns:1fr 1fr;
@@ -629,6 +638,7 @@ footer{background:var(--lagoon-dark);color:var(--paper);padding:64px 28px;text-a
 <section id="padrinos">
   <div class="eyebrow">Con cariño</div>
   <h2 class="title">Nuestros padrinos</h2>
+  <p class="godparents-note">Acompañando nuestro camino</p>
   <div class="divider"></div>
   <div class="family-grid">
     <div class="family">
