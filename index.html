@@ -299,14 +299,73 @@ h1,h2,h3,p{margin:0}
 
 /* SECCIONES INTERIORES · CHAMPAGNE & PEARL */
 #bienvenida{background:var(--pearl)}
-#foto{padding:0 28px 72px;background:var(--ivory)}
+#foto{padding:64px 28px 72px;background:var(--ivory)}
+.gallery-wrap{
+  position:relative;
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:0 12px 24px rgba(74,53,42,.14);
+  background:var(--espresso);
+}
+.gallery-track{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-slide{
+  flex:0 0 100%;
+  width:100%;
+  aspect-ratio:4/5;
+  scroll-snap-align:start;
+  position:relative;
+}
 .editorial{
   width:100%;
+  height:100%;
   display:block;
-  aspect-ratio:4/5;
   object-fit:cover;
-  border-radius:3px;
-  box-shadow:0 12px 24px rgba(74,53,42,.14);
+}
+.gallery-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid rgba(250,248,245,.65);
+  background:rgba(74,53,42,.52);
+  color:var(--paper);
+  font-size:20px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.gallery-btn.prev{left:12px}
+.gallery-btn.next{right:12px}
+.gallery-dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:14px;
+}
+.gallery-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  border:0;
+  padding:0;
+  background:rgba(74,53,42,.28);
+  cursor:pointer;
+}
+.gallery-dot.active{
+  background:var(--mocha-deep);
+  transform:scale(1.2);
 }
 .caption{
   text-align:center;
@@ -528,6 +587,7 @@ footer{background:var(--espresso);color:var(--paper);padding:64px 28px;text-alig
 
 @media(max-width:430px){
   section{padding:54px 12px}
+  #foto{padding:54px 12px 64px}
   .title{font-size:27px}
   .godparents-note{font-size:15.5px}
   #padres .family-grid,
@@ -592,7 +652,30 @@ footer{background:var(--espresso);color:var(--paper);padding:64px 28px;text-alig
 </section>
 
 <section id="foto">
-  <img class="editorial" src="img/foto-novios_2.jpeg" alt="Isabeth y Jesús">
+  <div class="gallery-wrap">
+    <div class="gallery-track" id="galleryTrack">
+      <div class="gallery-slide">
+        <img class="editorial" src="img/foto-novios_2.jpeg" alt="Isabeth y Jesús en la playa">
+      </div>
+      <div class="gallery-slide">
+        <img class="editorial" src="img/foto-novios-3.jpeg" alt="Isabeth y Jesús al atardecer">
+      </div>
+      <div class="gallery-slide">
+        <img class="editorial" src="img/foto-novios-4.jpeg" alt="Isabeth y Jesús frente al mar">
+      </div>
+      <div class="gallery-slide">
+        <img class="editorial" src="img/foto-novios-5.jpeg" alt="Isabeth y Jesús con vestido dorado en la playa">
+      </div>
+    </div>
+    <button type="button" class="gallery-btn prev" id="galleryPrev" aria-label="Foto anterior">‹</button>
+    <button type="button" class="gallery-btn next" id="galleryNext" aria-label="Foto siguiente">›</button>
+  </div>
+  <div class="gallery-dots" id="galleryDots" aria-label="Selector de fotos">
+    <button type="button" class="gallery-dot active" data-index="0" aria-label="Foto 1"></button>
+    <button type="button" class="gallery-dot" data-index="1" aria-label="Foto 2"></button>
+    <button type="button" class="gallery-dot" data-index="2" aria-label="Foto 3"></button>
+    <button type="button" class="gallery-dot" data-index="3" aria-label="Foto 4"></button>
+  </div>
   <div class="caption">Dos corazones, un solo amor y Dios como el tercer cordón que fortalece nuestra unión.</div>
 </section>
 
@@ -644,7 +727,7 @@ footer{background:var(--espresso);color:var(--paper);padding:64px 28px;text-alig
   <div class="divider"></div>
   <div class="family-grid">
     <div class="family">
-      <p>Alex Alfredo Rivero Alcocer<br>Fabiola Yanet Peniche Pérez</p>
+      <p>Alex Alfredo Rivero Alcocer<br>Faviola Yanet Peniche Pérez</p>
     </div>
     <div class="family">
       <p>José Trinidad Alcocer Rosado<br>María Elizabeth Parra Castañeda</p>
@@ -734,6 +817,33 @@ if(cupos){
   const n = parseInt(cupos, 10);
   document.getElementById('guestSeats').textContent = (Number.isFinite(n) ? n : cupos) + ' ' + ((Number(cupos) === 1) ? 'lugar' : 'lugares');
 }
+
+const galleryTrack = document.getElementById('galleryTrack');
+const galleryPrev = document.getElementById('galleryPrev');
+const galleryNext = document.getElementById('galleryNext');
+const galleryDots = Array.from(document.querySelectorAll('.gallery-dot'));
+let currentSlide = 0;
+
+function goToSlide(index){
+  const total = galleryDots.length;
+  currentSlide = (index + total) % total;
+  galleryTrack?.scrollTo({ left: currentSlide * galleryTrack.clientWidth, behavior: 'smooth' });
+  galleryDots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+}
+
+galleryPrev?.addEventListener('click', () => goToSlide(currentSlide - 1));
+galleryNext?.addEventListener('click', () => goToSlide(currentSlide + 1));
+galleryDots.forEach(dot => {
+  dot.addEventListener('click', () => goToSlide(Number(dot.dataset.index || 0)));
+});
+galleryTrack?.addEventListener('scroll', () => {
+  if(!galleryTrack.clientWidth) return;
+  const idx = Math.round(galleryTrack.scrollLeft / galleryTrack.clientWidth);
+  if(idx !== currentSlide && idx >= 0 && idx < galleryDots.length){
+    currentSlide = idx;
+    galleryDots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+  }
+}, { passive: true });
 
 const audio = document.getElementById('weddingAudio');
 const playBtn = document.getElementById('playToggleBtn');
