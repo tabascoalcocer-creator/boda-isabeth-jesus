@@ -365,7 +365,7 @@ h1,h2,h3,p{margin:0}
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:24px;
-  max-width:480px;
+  max-width:520px;
   margin:30px auto 0;
   align-items:start;
 }
@@ -385,6 +385,12 @@ h1,h2,h3,p{margin:0}
   font-weight:600;
   line-height:1.5;
   color:var(--paper);
+}
+.name-cross{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
 }
 .memorial-note{
   display:block;
@@ -412,6 +418,7 @@ h1,h2,h3,p{margin:0}
   margin-left:4px;
   transform:translateY(-2px);
   color:var(--paper);
+  flex-shrink:0;
 }
 .cross svg{
   width:100%;
@@ -465,12 +472,12 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
 .footer-date{margin-top:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
 
 @media(max-width:430px){
-  section{padding:54px 14px}
+  section{padding:54px 12px}
   .title{font-size:27px}
   #padres .family-grid,
   #padrinos .family-grid{
     grid-template-columns:1fr 1fr;
-    gap:10px;
+    gap:8px;
     margin:24px auto 0;
   }
   .family h3{
@@ -480,14 +487,14 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   }
   .family p,
   #padrinos .family p{
-    font-size:15px;
+    font-size:14px;
     line-height:1.45;
   }
   .memorial-note{
-    font-size:13.5px;
+    font-size:13px;
     margin:3px 0 5px;
   }
-  .cross{width:12px;height:15px;transform:translateY(-2px)}
+  .cross{width:12px;height:15px;margin-left:3px;transform:translateY(-2px)}
   .event{grid-template-columns:64px 1fr;gap:12px}
   .time{font-size:20px}
   .event h3{font-size:19px}
@@ -565,7 +572,7 @@ footer{background:var(--terr-dark);color:#fff;padding:64px 28px;text-align:cente
   <div class="family-grid">
     <div class="family">
       <h3>Isabeth</h3>
-      <p>Maria Isabeth Alcocer Ucan<span class="cross" aria-label="Q.E.P.D."><svg viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2V28M4 10H20" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span><span class="memorial-note">“Siempre presente en nuestros corazones”</span>Reyes Gaspar Marfil Marfil</p>
+      <p><span class="name-cross">Maria Isabeth Alcocer Ucan<span class="cross" aria-label="Q.E.P.D."><svg viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2V28M4 10H20" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span></span><span class="memorial-note">“Siempre presente en nuestros corazones”</span>Reyes Gaspar Marfil Marfil</p>
     </div>
     <div class="family">
       <h3>Jesús</h3>
