@@ -25,22 +25,25 @@
 <style>
 :root{
   --terr:#A8562E;
-  --sand:#F5EFE4;
-  --linen:#ECE2D2;
-  --lagoon:#3E6F66;
-  --lagoon-deep:#325B53;
-  --lagoon-dark:#264640;
-  --paper:#FBF6EB;
-  --ink:#3B2D26;
-  --ink-muted:#6F5D53;
-  --line-dark:rgba(59,45,38,.18);
-  --line-light:rgba(251,246,235,.26);
+  --pearl:#FAF8F5;
+  --ivory:#F1E5D3;
+  --stone:#E6E1DA;
+  --champagne:#DCC6A1;
+  --nude:#CDB8A9;
+  --mocha:#6E4F3E;
+  --mocha-deep:#573E31;
+  --espresso:#4A352A;
+  --ink:#3D3029;
+  --ink-muted:#736258;
+  --paper:#FAF8F5;
+  --line-dark:rgba(61,48,41,.16);
+  --line-light:rgba(250,248,245,.28);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:#dfd4c3;
+  background:#dfd4c8;
   color:var(--ink);
   font-family:'Montserrat',sans-serif;
   font-weight:300;
@@ -49,9 +52,9 @@ body{
 .page{
   width:min(600px,100%);
   margin:auto;
-  background:var(--sand);
+  background:var(--pearl);
   overflow:hidden;
-  box-shadow:0 0 40px rgba(38,52,48,.16);
+  box-shadow:0 0 40px rgba(74,53,42,.16);
 }
 section{padding:78px 28px}
 h1,h2,h3,p{margin:0}
@@ -84,8 +87,7 @@ h1,h2,h3,p{margin:0}
 .divider{
   width:48px;
   height:1px;
-  background:var(--ink);
-  opacity:.28;
+  background:var(--champagne);
   margin:24px auto;
 }
 
@@ -295,16 +297,16 @@ h1,h2,h3,p{margin:0}
   transition:opacity .25s;
 }
 
-/* SECCIONES INTERIORES PLAYERAS (ARENA, LINO Y VERDE LAGUNA) */
-#bienvenida{background:var(--sand)}
-#foto{padding:0 28px 72px;background:var(--linen)}
+/* SECCIONES INTERIORES · CHAMPAGNE & PEARL */
+#bienvenida{background:var(--pearl)}
+#foto{padding:0 28px 72px;background:var(--ivory)}
 .editorial{
   width:100%;
   display:block;
   aspect-ratio:4/5;
   object-fit:cover;
   border-radius:3px;
-  box-shadow:0 12px 24px rgba(59,45,38,.16);
+  box-shadow:0 12px 24px rgba(74,53,42,.14);
 }
 .caption{
   text-align:center;
@@ -315,7 +317,7 @@ h1,h2,h3,p{margin:0}
   color:var(--ink);
 }
 
-#cancion{background:var(--lagoon);padding-top:56px;padding-bottom:72px}
+#cancion{background:var(--mocha);padding-top:56px;padding-bottom:72px}
 #cancion .eyebrow,
 #cancion .title,
 #cancion .music-note,
@@ -342,8 +344,8 @@ h1,h2,h3,p{margin:0}
   margin-top:18px;
 }
 .music-btn{
-  border:1px solid var(--paper);
-  background:rgba(251,246,235,.12);
+  border:1px solid var(--champagne);
+  background:rgba(250,248,245,.1);
   color:var(--paper);
   padding:10px 22px;
   border-radius:999px;
@@ -357,8 +359,8 @@ h1,h2,h3,p{margin:0}
   -webkit-tap-highlight-color:transparent;
 }
 .music-btn:hover,.music-btn.playing{
-  background:var(--paper);
-  color:var(--lagoon-dark);
+  background:var(--champagne);
+  color:var(--espresso);
 }
 .music-progress-wrap{
   margin-top:16px;
@@ -371,7 +373,7 @@ h1,h2,h3,p{margin:0}
 }
 .music-seek{
   flex:1;
-  accent-color:var(--paper);
+  accent-color:var(--champagne);
   cursor:pointer;
   height:4px;
 }
@@ -382,13 +384,13 @@ h1,h2,h3,p{margin:0}
   min-height:15px;
 }
 
-#padres{background:var(--sand)}
-#padrinos{background:var(--linen)}
+#padres{background:var(--pearl)}
+#padrinos{background:var(--stone)}
 .godparents-note{
   font-family:'Cormorant Garamond',Georgia,serif;
   font-style:italic;
   font-size:17px;
-  color:var(--lagoon-deep);
+  color:var(--mocha-deep);
   text-align:center;
   margin-top:6px;
 }
@@ -408,7 +410,7 @@ h1,h2,h3,p{margin:0}
   letter-spacing:.2em;
   text-transform:uppercase;
   margin-bottom:12px;
-  color:var(--lagoon-deep);
+  color:var(--mocha-deep);
   font-weight:600;
 }
 .family p{
@@ -449,7 +451,7 @@ h1,h2,h3,p{margin:0}
   vertical-align:middle;
   margin-left:4px;
   transform:translateY(-2px);
-  color:var(--terr);
+  color:var(--mocha-deep);
   flex-shrink:0;
 }
 .cross svg{
@@ -458,7 +460,7 @@ h1,h2,h3,p{margin:0}
   display:block;
 }
 
-#cuenta{background:var(--lagoon-deep)}
+#cuenta{background:var(--mocha-deep)}
 #cuenta .eyebrow,
 #cuenta .title,
 #cuenta .num,
@@ -469,28 +471,28 @@ h1,h2,h3,p{margin:0}
 .num{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;line-height:1}
 .label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
 
-#itinerario{background:var(--sand)}
+#itinerario{background:var(--ivory)}
 .timeline{margin:32px auto 0;max-width:380px}
 .event{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line-dark)}
 .event:last-child{border-bottom:1px solid var(--line-dark)}
-.time{font-family:'Cormorant Garamond',Georgia,serif;color:var(--lagoon-deep);font-size:24px;font-weight:600}
+.time{font-family:'Cormorant Garamond',Georgia,serif;color:var(--mocha-deep);font-size:24px;font-weight:600}
 .event h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;color:var(--ink)}
 .event p{font-size:13px;color:var(--ink-muted);margin-top:3px}
 
-#ubicaciones{background:var(--lagoon)}
+#ubicaciones{background:var(--mocha)}
 #ubicaciones .eyebrow,
 #ubicaciones .title,
 #ubicaciones .location h3,
 #ubicaciones .location p{color:var(--paper)}
-#ubicaciones .divider{background:var(--paper);opacity:.35}
-#ubicaciones .location p{opacity:.88}
+#ubicaciones .divider{background:var(--champagne);opacity:.6}
+#ubicaciones .location p{opacity:.9}
 .location{padding:22px 0;border-top:1px solid var(--line-light);text-align:center}
 .location:last-child{border-bottom:1px solid var(--line-light)}
 .location h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:500}
 .location p{font-size:13px;margin:6px 0 14px}
 .btn{
   display:inline-block;
-  border:1px solid var(--paper);
+  border:1px solid var(--champagne);
   color:var(--paper);
   padding:9px 18px;
   text-decoration:none;
@@ -500,17 +502,17 @@ h1,h2,h3,p{margin:0}
   font-weight:500;
   transition:all .2s ease;
 }
-.btn:hover{background:var(--paper);color:var(--lagoon-dark)}
+.btn:hover{background:var(--champagne);color:var(--espresso)}
 
-#vestimenta{background:var(--sand)}
+#vestimenta{background:var(--pearl)}
 .dress{margin-top:26px;text-align:center}
-.dress-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-style:italic;color:var(--lagoon-deep)}
+.dress-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-style:italic;color:var(--mocha-deep)}
 .dress p{font-size:14px;color:var(--ink-muted);line-height:1.6;margin:8px auto 20px;max-width:390px}
 .swatches{display:flex;justify-content:center;gap:10px}
-.sw{width:27px;height:27px;border-radius:50%;border:1px solid rgba(59,45,38,.25)}
-.sw1{background:#d7c1a5}.sw2{background:#8a9b92}.sw3{background:#c87954}.sw4{background:#3e6f66}.sw5{background:#e8ddd0}
+.sw{width:27px;height:27px;border-radius:50%;border:1px solid rgba(74,53,42,.22)}
+.sw1{background:#DCC6A1}.sw2{background:#F1E5D3}.sw3{background:#FAF8F5}.sw4{background:#CDB8A9}.sw5{background:#8A6248}
 
-#regalos{background:var(--lagoon-deep)}
+#regalos{background:var(--mocha-deep)}
 #regalos .eyebrow,
 #regalos .title,
 #regalos .gift p,
@@ -518,9 +520,9 @@ h1,h2,h3,p{margin:0}
 #regalos .gift p{opacity:.92}
 .gift{max-width:450px;margin:25px auto 0;text-align:center}
 .gift p{font-size:15px;line-height:1.7}
-.envelope-note{margin-top:18px;font-size:13px!important;font-style:italic}
+.envelope-note{margin-top:18px;font-size:13px!important;font-style:italic;color:var(--champagne)!important}
 
-footer{background:var(--lagoon-dark);color:var(--paper);padding:64px 28px;text-align:center}
+footer{background:var(--espresso);color:var(--paper);padding:64px 28px;text-align:center}
 .footer-names{font-family:'Pinyon Script',cursive;font-size:42px;line-height:1}
 .footer-date{margin-top:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
 
@@ -694,10 +696,10 @@ footer{background:var(--lagoon-dark);color:var(--paper);padding:64px 28px;text-a
 
 <section id="vestimenta">
   <div class="eyebrow">Código de vestimenta</div>
-  <h2 class="title">Costero · Formal</h2>
+  <h2 class="title">Champagne &amp; Pearl</h2>
   <div class="dress">
     <div class="dress-title">Elegante y fresco</div>
-    <p>Te invitamos a vestir de manera formal, cómoda y acorde con un ambiente de playa.</p>
+    <p>Base ivory o blanca, con detalles en nude, rosa polvo o dorado. Para el cortejo, tonos nude y marrones cálidos.</p>
     <div class="swatches">
       <span class="sw sw1"></span>
       <span class="sw sw2"></span>
